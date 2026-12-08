@@ -557,6 +557,7 @@ with tab4:
         ]
 
     st.subheader("Detailed Statistics")
+    st.caption("VaR is the fifth percentile of profit. CVaR averages profit across the worst 5% of draws.")
     stats_data = {
         "Metric": [
             "Expected Profit ($M)", "Profit Std Dev ($M)",

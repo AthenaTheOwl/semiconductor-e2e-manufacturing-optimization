@@ -189,9 +189,9 @@ class SimulationOutput:
     @property
     def cvar_95(self) -> float:
         """Conditional VaR at 95% (expected profit in worst 5%)."""
-        threshold = np.percentile(self.profits, 5)
-        worst = self.profits[self.profits <= threshold]
-        return float(np.mean(worst)) if len(worst) > 0 else float(threshold)
+        cutoff = np.quantile(self.profits, 0.05, method="inverted_cdf")
+        # Count just enough mass at the cutoff to fill the worst 5% of draws.
+        return float(cutoff - np.maximum(cutoff - self.profits, 0).mean() / 0.05)
 
     @property
     def surplus_mean(self) -> float:
